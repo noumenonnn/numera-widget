@@ -1,4 +1,4 @@
-# Store listing — Numera 1.0.10
+# Store listing — Numera 1.0.11
 
 ## English
 
@@ -54,7 +54,7 @@ Requires Firefox Desktop 140+ or Chrome 120+, depending on the package. Provider
 - Privacy: https://github.com/noumenonnn/numera-widget/blob/main/PRIVACY.md
 - Icon: `public/icons/numera-128.png`.
 - Screenshots: `assets/screenshots/Slide 1.png`, `Slide 2.png`, and `Slide 3.png` (1920×1080). Displayed rates and version labels illustrate the interface, not current market data or the submitted package version.
-- Firefox listing: https://addons.mozilla.org/ru/firefox/addon/numera-widget/ (submit 1.0.10 as an update).
+- Firefox listing: https://addons.mozilla.org/ru/firefox/addon/numera-widget/ (submit 1.0.11 as an update).
 - Chrome Web Store: https://chromewebstore.google.com/detail/ehkmhgolblimbclnffaapjabpgageibj
 - License: MIT for original code and documentation only. The Numera name, logo, extension icons, and brand artwork are excluded and require prior written permission for reuse; retain third-party notices.
-- Release notes: `docs/releases/1.0.10.md`.
+- Release notes: `docs/releases/1.0.11.md`.

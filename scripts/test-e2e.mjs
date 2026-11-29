@@ -144,19 +144,36 @@ try {
     [1, 3, ["RUB", "USD", "EUR", "GBP"]],
     [1, 0, ["USD", "RUB", "EUR", "GBP"]],
     [0, 1, ["RUB", "USD", "EUR", "GBP"]],
+    [0, 0, ["RUB", "USD", "EUR", "GBP"]],
   ]) {
+    await d.executeScript(`
+      const measure = () => Object.fromEntries([...document.querySelectorAll('.rows .card')].map(
+        card => [card.querySelector('.currency span').textContent, card.getBoundingClientRect().top]
+      ));
+      window.auditDrop = null;
+      document.addEventListener('pointerup', () => {
+        const drop = window.auditDrop = {before: measure(), frames: [], done: false};
+        const start = performance.now();
+        function sample(now) {
+          drop.frames.push(measure());
+          if (now - start < 240) requestAnimationFrame(sample);
+          else drop.done = true;
+        }
+        requestAnimationFrame(sample);
+      }, {capture: true, once: true});
+    `);
     await d
       .actions({ async: true })
       .move({ x: Math.round(slots[from].x), y: Math.round(slots[from].y) })
       .press()
       .move({
         x: Math.round(slots[to].x),
-        y: Math.round(slots[to].y),
+        y: Math.round(slots[to].y + (from < to ? -24 : 24)),
         duration: 200,
       })
       .perform();
     await d.actions({ async: true }).release().perform();
-    // The committed order is immediate; CSS displacement settles after release.
+    // The committed order is immediate. Cards then settle into their slots.
     await d.wait(
       async () => {
         const dropped = await rowGeometry();
@@ -171,6 +188,16 @@ try {
       2000,
       "Reorder did not settle into non-overlapping rows",
     );
+    await d.wait(() => d.executeScript("return window.auditDrop?.done"), 2000);
+    const drop = await d.executeScript("return window.auditDrop");
+    for (const [i, code] of expected.entries()) {
+      const min = Math.min(drop.before[code], slots[i].top) - 3;
+      const max = Math.max(drop.before[code], slots[i].top) + 3;
+      if (drop.frames.some((frame) => frame[code] < min || frame[code] > max))
+        throw Error(
+          `Drop ${from} → ${to} overshot for ${code}: expected ${min}–${max}, first frames ${drop.frames.slice(0, 3).map((frame) => frame[code])}`,
+        );
+    }
   }
   results.consecutiveDrag = { pass: true };
   // Fiat and crypto share one converter; inserting crypto must retain fiat rows.

@@ -1,13 +1,13 @@
-# Publishing Numera 1.0.10
+# Publishing Numera 1.0.11
 
 ## Files
 
-- `artifacts/numera-1.0.10.zip`: unsigned Firefox runtime extension, with manifest at the ZIP root.
-- `artifacts/numera-1.0.10-chrome.zip`: Chrome MV3 runtime, with manifest at the ZIP root and its own `.sha256` checksum.
-- `artifacts/numera-1.0.10-source.zip`: readable sources and reviewer build instructions.
+- `artifacts/numera-1.0.11.zip`: unsigned Firefox runtime extension, with manifest at the ZIP root.
+- `artifacts/numera-1.0.11-chrome.zip`: Chrome MV3 runtime, with manifest at the ZIP root and its own `.sha256` checksum.
+- `artifacts/numera-1.0.11-source.zip`: readable sources and reviewer build instructions.
 - `artifacts/SHA256SUMS.txt`: checksums of all three archives.
 - `docs/STORE_LISTING.md`: English and Russian listing text and metadata.
-- `PRIVACY.md`: privacy policy; `docs/releases/1.0.10.md`: release notes.
+- `PRIVACY.md`: privacy policy; `docs/releases/1.0.11.md`: release notes.
 - `public/icons/numera-128.png`: store icon; `assets/screenshots/Slide 1.png`, `Slide 2.png`, and `Slide 3.png`: supplied 1920×1080 promotional screenshots. Their displayed version labels and rates are illustrative.
 
 ## Reproduce the build (Mozilla reviewers)
@@ -29,8 +29,8 @@ Compare the contents of `dist/` with the submitted runtime archive; ZIP containe
 ## AMO submission
 
 1. Sign in to the owner's Mozilla developer account and review the Developer Agreement and add-on policies.
-2. Open the existing [Numera listing](https://addons.mozilla.org/ru/firefox/addon/numera-widget/) in the developer dashboard and upload `numera-1.0.10.zip` as a new version. Keep the existing extension ID `numera@numera.local`; changing it creates a different extension identity.
-3. Attach `numera-1.0.10-source.zip` and provide the build commands above.
+2. Open the existing [Numera listing](https://addons.mozilla.org/ru/firefox/addon/numera-widget/) in the developer dashboard and upload `numera-1.0.11.zip` as a new version. Keep the existing extension ID `numera@numera.local`; changing it creates a different extension identity.
+3. Attach `numera-1.0.11-source.zip` and provide the build commands above.
 4. Copy the listing and privacy policy, upload the icon and a current screenshot, and choose the supported desktop platforms. The current build has not been verified on macOS/Linux desktop UI or Android.
 5. Review the validation messages and data declaration against actual network behavior. The manifest declares no collection of personal/telemetry data; public market requests do expose normal connection metadata. No entered amount, browsing content, or browsing history is transmitted.
 6. Submit for Mozilla review/signing. After approval, distribute the signed add-on or link to its AMO page.
@@ -41,7 +41,7 @@ Official references: [submission](https://extensionworkshop.com/documentation/pu
 
 ## Chrome build and submission
 
-Run `npm ci`, `npm run verify`, then `npm run package:chrome`. Upload `artifacts/numera-1.0.10-chrome.zip` as a new version of the [existing Chrome listing](https://chromewebstore.google.com/detail/ehkmhgolblimbclnffaapjabpgageibj) in the owner's developer dashboard and submit for review. The Chrome package is separate from the Firefox ZIP: its manifest uses `background.service_worker`, omits Gecko metadata, and requires Chrome 120+. The source archive includes the manifest generator and Chrome build/test scripts.
+Run `npm ci`, `npm run verify`, then `npm run package:chrome`. Upload `artifacts/numera-1.0.11-chrome.zip` as a new version of the [existing Chrome listing](https://chromewebstore.google.com/detail/ehkmhgolblimbclnffaapjabpgageibj) in the owner's developer dashboard and submit for review. The Chrome package is separate from the Firefox ZIP: its manifest uses `background.service_worker`, omits Gecko metadata, and requires Chrome 120+. The source archive includes the manifest generator and Chrome build/test scripts.
 
 Use the English or Russian copy from `STORE_LISTING.md`, the icon, and the screenshots listed above. Explain that page access supports local conversion of selected prices, `storage` saves preferences and cached rates, and the three provider hosts supply public exchange rates.
 

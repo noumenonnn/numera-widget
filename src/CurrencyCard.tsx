@@ -1,4 +1,5 @@
 import type { Dispatch, SetStateAction, RefObject } from "react";
+import { flushSync } from "react-dom";
 import { motion, useIsPresent, useReducedMotion } from "motion/react";
 import { ChevronsUpDown } from "lucide-react";
 import { byCode } from "./catalog";
@@ -26,6 +27,49 @@ type Gesture = {
   armed: boolean;
   hold?: number;
 };
+
+function settleDrop(card: HTMLElement, commit: () => void) {
+  const list = card.closest<HTMLElement>(".rows");
+  if (!list) {
+    commit();
+    return;
+  }
+
+  const before = Array.from(
+    list.querySelectorAll<HTMLElement>(".card-wrap > .card"),
+    (element) => ({ element, rect: element.getBoundingClientRect() }),
+  );
+  list.dataset.committingDrop = "";
+  try {
+    // The reordered slots already account for the drag displacement. Clear
+    // the old transforms before measuring the destination for each card.
+    flushSync(commit);
+    const style = getComputedStyle(list);
+    const duration = parseFloat(style.getPropertyValue("--duration-fast"));
+    const easing = style.getPropertyValue("--ease").trim();
+    for (const { element } of before)
+      for (const animation of element.parentElement?.getAnimations() ?? [])
+        if (animation.id === "currency-drop") animation.cancel();
+    const positions = before.map(({ element, rect }) => {
+      const destination = element.getBoundingClientRect();
+      return {
+        wrapper: element.parentElement,
+        x: rect.left - destination.left,
+        y: rect.top - destination.top,
+      };
+    });
+    for (const { wrapper, x, y } of positions) {
+      if (wrapper && (Math.abs(x) >= 0.5 || Math.abs(y) >= 0.5))
+        wrapper.animate(
+          [{ translate: `${x}px ${y}px` }, { translate: "0px 0px" }],
+          { id: "currency-drop", duration, easing, fill: "backwards" },
+        );
+    }
+  } finally {
+    delete list.dataset.committingDrop;
+  }
+}
+
 export function CurrencyCard({
   row,
   i,
@@ -204,7 +248,7 @@ export function CurrencyCard({
             });
           }
         }}
-        onPointerUp={() => {
+        onPointerUp={(event) => {
           const g = gesture.current;
           if (!g || g.id !== row.rowId) return;
           if (g.hold) clearTimeout(g.hold);
@@ -213,6 +257,23 @@ export function CurrencyCard({
             count: rows.length,
           });
           gesture.current = null;
+          if (g.axis === "y" && g.armed) {
+            const commit = () => {
+              setDrag(null);
+              setSwipe({});
+              if (outcome.type === "move")
+                dispatch({
+                  type: "move",
+                  kind,
+                  rowId: g.id,
+                  targetIndex: outcome.targetIndex,
+                });
+            };
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+              commit();
+            else settleDrop(event.currentTarget, commit);
+            return;
+          }
           setDrag(null);
           if (
             g.axis === "x" &&
@@ -230,16 +291,7 @@ export function CurrencyCard({
             setSwipe({});
             remove(row);
           } else if (outcome.type === "reveal") setSwipe({ [row.rowId]: -84 });
-          else {
-            setSwipe({});
-            if (outcome.type === "move" && g.armed)
-              dispatch({
-                type: "move",
-                kind: kind,
-                rowId: g.id,
-                targetIndex: outcome.targetIndex,
-              });
-          }
+          else setSwipe({});
         }}
         onPointerCancel={() => {
           if (gesture.current?.hold) clearTimeout(gesture.current.hold);

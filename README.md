@@ -2,7 +2,7 @@
   <img src="public/icons/numera.png" width="96" height="96" alt="Numera logo">
   <h1>Numera</h1>
   <p>Currency and cryptocurrency conversion in your Firefox or Chrome toolbar.</p>
-  <p><a href="https://github.com/noumenonnn/numera-widget/actions/workflows/ci.yml"><img src="https://github.com/noumenonnn/numera-widget/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/version-1.0.10-blue" alt="Version 1.0.10"> <img src="https://img.shields.io/badge/Firefox-140%2B-orange" alt="Firefox Desktop 140 or later"> <img src="https://img.shields.io/badge/Chrome-120%2B-4285F4" alt="Chrome 120 or later"></p>
+  <p><a href="https://github.com/noumenonnn/numera-widget/actions/workflows/ci.yml"><img src="https://github.com/noumenonnn/numera-widget/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/version-1.0.11-blue" alt="Version 1.0.11"> <img src="https://img.shields.io/badge/Firefox-140%2B-orange" alt="Firefox Desktop 140 or later"> <img src="https://img.shields.io/badge/Chrome-120%2B-4285F4" alt="Chrome 120 or later"></p>
   <p>
     <a href="https://addons.mozilla.org/ru/firefox/addon/numera-widget/"><img src="docs/images/firefox-addons.png" height="60" alt="Get Numera for Firefox on Mozilla Add-ons"></a>
     &nbsp;&nbsp;
@@ -12,7 +12,7 @@
 
 Numera is a compact extension for Firefox Desktop 140+ and Chrome 120+ for comparing fiat currencies and cryptocurrencies. It supports English and Russian, light and dark themes, editable currency lists, keyboard controls, and precise decimal calculations. No account or API key is required.
 
-[Сведения на русском](docs/README.ru.md) · [Download 1.0.10](https://github.com/noumenonnn/numera-widget/releases/tag/v1.0.10) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
+[Сведения на русском](docs/README.ru.md) · [Download 1.0.11](https://github.com/noumenonnn/numera-widget/releases/tag/v1.0.11) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
 
 ## Screenshots
 
@@ -41,14 +41,14 @@ Install Firefox from [Mozilla Add-ons](https://addons.mozilla.org/ru/firefox/add
 
 The GitHub ZIP is **unsigned**. For temporary installation in Firefox Desktop 140+:
 
-1. Download and extract `numera-1.0.10.zip` from Releases.
+1. Download and extract `numera-1.0.11.zip` from Releases.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on** and select the extracted `manifest.json`.
 4. Open Numera from the extensions menu and pin it to the toolbar if desired.
 
 Temporary installations end when Firefox closes. For permanent installation, use the Mozilla Add-ons button above.
 
-Install Chrome from the [Chrome Web Store](https://chromewebstore.google.com/detail/ehkmhgolblimbclnffaapjabpgageibj) for automatic store updates. For local testing, download and extract `numera-1.0.10-chrome.zip` from [Releases](https://github.com/noumenonnn/numera-widget/releases/tag/v1.0.10), open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the extracted directory. Pin Numera to the toolbar. This installation persists while the directory remains available. To build locally, use `npm ci` and `npm run build:chrome`, then select `dist-chrome/`.
+Install Chrome from the [Chrome Web Store](https://chromewebstore.google.com/detail/ehkmhgolblimbclnffaapjabpgageibj) for automatic store updates. For local testing, download and extract `numera-1.0.11-chrome.zip` from [Releases](https://github.com/noumenonnn/numera-widget/releases/tag/v1.0.11), open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the extracted directory. Pin Numera to the toolbar. This installation persists while the directory remains available. To build locally, use `npm ci` and `npm run build:chrome`, then select `dist-chrome/`.
 
 ## Build and verify
 
@@ -62,7 +62,7 @@ npm run package:chrome
 npm run package:source
 ```
 
-The Firefox runtime build is in `dist/`; Chrome is in `dist-chrome/`. Upload `artifacts/numera-1.0.10.zip` as an update to the existing AMO listing and attach `artifacts/numera-1.0.10-source.zip` as source code. Upload `artifacts/numera-1.0.10-chrome.zip` to Chrome Web Store. The source archive includes local tooling patches and the lockfile; `artifacts/SHA256SUMS.txt` covers all three archives. See [reviewer instructions](docs/PUBLISHING.md).
+The Firefox runtime build is in `dist/`; Chrome is in `dist-chrome/`. Upload `artifacts/numera-1.0.11.zip` as an update to the existing AMO listing and attach `artifacts/numera-1.0.11-source.zip` as source code. Upload `artifacts/numera-1.0.11-chrome.zip` to Chrome Web Store. The source archive includes local tooling patches and the lockfile; `artifacts/SHA256SUMS.txt` covers all three archives. See [reviewer instructions](docs/PUBLISHING.md).
 
 `npm run verify` checks metadata, ESLint, TypeScript, unit tests, both production builds, and Mozilla extension lint. Firefox output remains in `dist/`; Chrome output is separate in `dist-chrome/`. [Browser tests](scripts/README.md) use isolated profiles. CI runs the portable checks and packages both browser artifacts; browser checks are separate. [Verification scope and known warnings](VERIFICATION.md).
 

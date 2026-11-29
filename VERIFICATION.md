@@ -1,5 +1,11 @@
 # Verification
 
+## Release 1.0.11 results — 29 November 2026
+
+- All 407 project tests passed. The portable gate passed ESLint, TypeScript, both browser builds, and Mozilla lint with 0 errors and 3 classified warnings.
+- Firefox 161.0 passed the full popup suite. Frame-by-frame checks cover drops into and out of first place, consecutive reorders, and a drop back into the same slot.
+- Chromium 153.0.8010.12 passed manual CDP frame checks for drag release, including when the reduced-motion preference changes while the popup is open.
+
 ## Release 1.0.10 results — 29 November 2026
 
 - On Windows with Node 24.15.0 and npm 11.6.1, the project suite passed all 407 tests in 26 files. ESLint, TypeScript and both production builds passed. Mozilla lint reported 0 errors and 3 classified warnings. The dependency audit reported 0 vulnerabilities.

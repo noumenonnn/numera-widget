@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.11 — 2026-11-29
+
+- Keep rows moving smoothly into place when a drag ends.
+
 ## 1.0.10 — 2026-11-29
 
 - Convert selected sums in multiple currencies into the first currency in the list.

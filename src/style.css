@@ -663,6 +663,9 @@ header h1 {
 .rows.drag-active .card:not(.dragging) {
   transition: transform var(--duration-fast) var(--ease);
 }
+.rows[data-committing-drop] .card {
+  transition: none;
+}
 .card-wrap.swiping {
   content-visibility: visible;
   isolation: isolate;
