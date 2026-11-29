@@ -1,6 +1,6 @@
 # Numera privacy policy
 
-Effective date: 16 November 2026. Applies to Numera 1.0.9.
+Effective date: 16 November 2026.
 
 Numera performs currency calculations locally. Entered amounts, row order, chosen currencies, and preferences are stored in `browser.storage.local` in the Firefox or Chrome profile. The extension has no developer backend, accounts, analytics, advertising, crash reporting, or telemetry.
 

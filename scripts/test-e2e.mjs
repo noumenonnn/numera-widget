@@ -142,6 +142,8 @@ try {
   for (const [from, to, expected] of [
     [3, 1, ["RUB", "GBP", "USD", "EUR"]],
     [1, 3, ["RUB", "USD", "EUR", "GBP"]],
+    [1, 0, ["USD", "RUB", "EUR", "GBP"]],
+    [0, 1, ["RUB", "USD", "EUR", "GBP"]],
   ]) {
     await d
       .actions({ async: true })
@@ -248,6 +250,39 @@ try {
   await d.wait(until.elementLocated(By.css("input[data-input]")), 5000);
   await wait(250);
   let input = await d.findElement(By.css("input[data-input]"));
+  const usdCalculator = await d.findElement(By.id("audit-USD"));
+  const expectCalculatorValue = async (rowId, expected) => {
+    let actual;
+    try {
+      await d.wait(async () => {
+        actual = await d.executeScript(
+          "return document.getElementById(arguments[0]).value",
+          rowId,
+        );
+        return actual === expected;
+      }, 5000);
+    } catch (error) {
+      const fields = await d.executeScript(
+        "return Array.from(document.querySelectorAll('input[data-input]'), ({id,value})=>({id,value}))",
+      );
+      throw new Error(
+        `Expected ${rowId} to show ${expected}; got ${actual}. Fields: ${JSON.stringify(fields)}`,
+        { cause: error },
+      );
+    }
+  };
+  await usdCalculator.click();
+  await usdCalculator.sendKeys(Key.chord(Key.CONTROL, "a"));
+  await usdCalculator.sendKeys("5+42");
+  await expectCalculatorValue("audit-RUB", "4 700");
+  await usdCalculator.sendKeys(Key.ENTER);
+  await expectCalculatorValue("audit-USD", "47");
+  await usdCalculator.click();
+  await usdCalculator.sendKeys(Key.chord(Key.CONTROL, "a"));
+  await usdCalculator.sendKeys("120USD+20%");
+  await usdCalculator.sendKeys(Key.TAB);
+  await expectCalculatorValue("audit-USD", "144");
+  results.calculator = { liveConversion: true, enter: true, blur: true };
   await input.click();
   await input.sendKeys(Key.chord(Key.CONTROL, "a"));
   await input.sendKeys("12");

@@ -34,7 +34,7 @@ describe("row gestures", () => {
         count: 4,
       }),
     ).toEqual({ type: "delete" }));
-  it("never moves or deletes pinned row", () =>
+  it("moves the main row down", () =>
     expect(
       gestureOutcome({
         axis: "y",
@@ -44,18 +44,29 @@ describe("row gestures", () => {
         index: 0,
         count: 4,
       }),
-    ).toEqual({ type: "reset" }));
-  it("moves only among ordinary rows", () =>
+    ).toEqual({ type: "move", targetIndex: 2 }));
+  it("allows another row to move into first place", () =>
     expect(
       gestureOutcome({
         axis: "y",
         dx: 0,
-        dy: -180,
+        dy: -500,
         width: 348,
         index: 3,
         count: 4,
       }),
-    ).toEqual({ type: "move", targetIndex: 1 }));
+    ).toEqual({ type: "move", targetIndex: 0 }));
+  it("protects the first row from swipe deletion", () =>
+    expect(
+      gestureOutcome({
+        axis: "x",
+        dx: -300,
+        dy: 0,
+        width: 348,
+        index: 0,
+        count: 4,
+      }),
+    ).toEqual({ type: "reset" }));
 });
 import { wheelIndex } from "../src/gestures";
 it("wheel drag wraps in both directions and snaps to an item step", () => {

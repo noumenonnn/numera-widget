@@ -26,6 +26,37 @@ function fixture(): State {
   return s;
 }
 describe("canonical state operations", () => {
+  it("makes the first reordered row the persisted main currency without changing the amount", () => {
+    const s = initial("en");
+    const [first, second] = s.converter.rows;
+    const moved = reduceState(
+      s,
+      {
+        type: "move",
+        kind: "converter",
+        rowId: second.rowId,
+        targetIndex: 0,
+      },
+      snapshot,
+    );
+    expect(restoreState(moved).converter.rows.slice(0, 2)).toEqual([
+      second,
+      first,
+    ]);
+    expect(moved.converter.anchor).toEqual(s.converter.anchor);
+    expect(
+      reduceState(
+        moved,
+        {
+          type: "move",
+          kind: "converter",
+          rowId: second.rowId,
+          targetIndex: 1,
+        },
+        snapshot,
+      ).converter.rows,
+    ).toEqual(s.converter.rows);
+  });
   it("keeps duplicate transfer IDs and oversized stored IDs out of snapshots", () => {
     const s = initial("en");
     expect(

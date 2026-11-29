@@ -1,4 +1,5 @@
 import { byCode, catalog, type Kind } from "./catalog";
+import Decimal from "decimal.js";
 import { convert, format, parseInput, rateStatus, type Rates } from "./engine";
 import type { State } from "./state";
 
@@ -91,33 +92,91 @@ export function parseSelection(text: string) {
   return candidates.size === 1 ? [...candidates.values()][0] : null;
 }
 
+type SelectionTerm = { amount: string; code: string; subtract: boolean };
+
+function parseExplicitPrice(text: string) {
+  const parsed = parseInput(text, byCode("BTC"), true);
+  if (parsed.status === "valid" && parsed.currency)
+    return { amount: parsed.amount, code: parsed.currency.code };
+  if (parsed.status === "ambiguous") {
+    const token = text
+      .trim()
+      .replace(new RegExp(numberPattern, "u"), "")
+      .trim();
+    const code = token === "$" ? "USD" : token === "¥" ? "JPY" : undefined;
+    if (code && parsed.choices.some((choice) => choice.code === code))
+      return { amount: parsed.amount, code };
+  }
+  return null;
+}
+
+function selectionTerms(text: string): SelectionTerm[] {
+  if (text.length > 128 || !/\d/.test(text)) return [];
+  const normalized = text.normalize("NFKC").replace(/−/g, "-").trim();
+  // The initial sign belongs to the first price, as do signs in exponents.
+  const start = /^[+-]/.test(normalized) ? 1 : 0;
+  const parts = normalized.slice(start).split(/(?<!\d[eE])([+-])/u);
+  if (parts.length > 1) {
+    const first = parseExplicitPrice(normalized.slice(0, start) + parts[0]);
+    if (first) {
+      const terms = [{ ...first, subtract: false }];
+      for (let i = 1; i < parts.length; i += 2) {
+        const next = parseExplicitPrice(parts[i + 1]);
+        if (!next) return [];
+        terms.push({ ...next, subtract: parts[i] === "-" });
+      }
+      return terms;
+    }
+  }
+  const price = parseSelection(text);
+  return price ? [{ ...price, subtract: false }] : [];
+}
+
 export function createSelectionConverter(deps: {
   state: () => Promise<State>;
   load: () => Promise<Rates>;
   refresh: (kind: Kind) => Promise<Rates>;
 }) {
   return async (text: string): Promise<SelectionQuote | null> => {
-    const selected = parseSelection(text);
-    if (!selected) return null;
+    const terms = selectionTerms(text).map((term) => ({
+      ...term,
+      from: byCode(term.code),
+    }));
+    if (!terms.length) return null;
     const state = await deps.state();
-    const from = byCode(selected.code);
     const to = byCode(state.converter.rows[0].code);
     let rates = await deps.load();
-    if (rateStatus(from, to, rates) !== "ready")
+    const missing = terms.filter(
+      ({ from }) => rateStatus(from, to, rates) !== "ready",
+    );
+    if (missing.length)
       rates = await deps.refresh(
-        from.kind === "crypto" || to.kind === "crypto" ? "crypto" : "fiat",
+        to.kind === "crypto" ||
+          missing.some(({ from }) => from.kind === "crypto")
+          ? "crypto"
+          : "fiat",
       );
-    const result = convert(selected.amount, from, to, rates);
-    if (!result) return null;
+    let result = new Decimal(0);
+    for (const { amount, from, subtract } of terms) {
+      const converted = convert(amount, from, to, rates);
+      if (!converted) return null;
+      result = subtract ? result.minus(converted) : result.plus(converted);
+    }
     // Match the compact Figma format: dot decimals and up to two fractional digits
     // for ordinary prices, retaining meaningful digits for tiny crypto amounts.
+    const compact = format(result, "en");
+    if (compact === "range") return null;
     const display =
       to.kind === "fiat" && (result.abs().gte("0.01") || result.isZero())
         ? result.toDecimalPlaces(2).toFixed()
-        : format(result, "en").replaceAll(" ", "");
-    if (display === "range") return null;
+        : compact.replaceAll(" ", "");
     return {
-      source: `${selected.amount} ${from.code}`,
+      source: terms
+        .map(
+          ({ amount, code, subtract }, i) =>
+            `${i ? (subtract ? " - " : " + ") : ""}${amount} ${code}`,
+        )
+        .join(""),
       target: `${display} ${to.code}`,
       theme: state.theme,
     };

@@ -1,6 +1,30 @@
 import { describe, it, expect } from "vitest";
 import { byCode } from "../src/catalog";
 import { parseInput, convert, format, type Rates } from "../src/engine";
+import { parseCalculatorInput } from "../src/calculator-input";
+
+it.each([
+  ["5+4 USD", "9", "USD"],
+  ["120USD+20%", "144", "USD"],
+  ["120USD-20%", "96", "USD"],
+  ["120USD × 20%", "24", "USD"],
+  ["(5+4)×2/3 USD", "6", "USD"],
+  ["USD 1e-2 + 1 234,56", "1234.57", "USD"],
+  ["2+3*4", "14", undefined],
+])("calculates %s", (input, amount, code) => {
+  const result = parseCalculatorInput(input, byCode("RUB"), true);
+  expect(result).toMatchObject({ status: "valid", amount, expression: true });
+  expect(result.status === "valid" && result.currency?.code).toBe(code);
+});
+
+it.each(["120USD+", "1/0 USD", "5 USD+4 EUR", "2**3 USD", "1e100*100 USD"])(
+  "does not apply incomplete or invalid arithmetic %s",
+  (input) => {
+    expect(parseCalculatorInput(input, byCode("USD"), true).status).not.toBe(
+      "valid",
+    );
+  },
+);
 import { replaceRow } from "../src/state";
 const r: Rates = {
   fx: {

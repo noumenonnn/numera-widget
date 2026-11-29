@@ -1,4 +1,4 @@
-# Store listing — Numera 1.0.9
+# Store listing — Numera 1.0.10
 
 ## English
 
@@ -10,10 +10,11 @@ Description:
 
 Compare fiat currencies and cryptocurrencies in a compact browser toolbar popup. Enter an amount once and see conversions across your selected currencies.
 
-- Add currencies, search by name or code, reorder rows, and undo removal.
+- Add currencies, search by name or code, and drag any currency to the first row to make it the main currency.
+- Calculate arithmetic and percentages directly in amount fields.
 - Compare fiat and crypto together in one currency list.
 - Enter country names and abbreviations in English or Russian; choose a currency when several match.
-- Select a price on an HTTP(S) page to convert it into your main currency, even with the popup closed.
+- Select a price or a sum in multiple currencies on an HTTP(S) page to convert it into your main currency, even with the popup closed.
 - Choose a light or dark theme and an English or Russian interface.
 - Use keyboard controls and view the full stored decimal precision with Alt+P.
 - Keep settings and amounts locally, without an account or analytics.
@@ -32,10 +33,11 @@ Requires Firefox Desktop 140+ or Chrome 120+, depending on the package. Provider
 
 Сравнивайте валюты и криптовалюты в компактном окне на панели браузера. Введите сумму в одной строке, чтобы увидеть пересчёт в выбранных валютах.
 
-- Добавляйте валюты, ищите по названию и коду, меняйте порядок строк и отменяйте удаление.
+- Добавляйте валюты, ищите по названию и коду и перетаскивайте нужную валюту на первое место, чтобы сделать её основной.
+- Считайте выражения и проценты прямо в полях суммы.
 - Сравнивайте валюты и криптовалюты в одном списке.
 - Вводите названия стран и сокращения на русском и английском; при неоднозначности выбирайте валюту из подсказок.
-- Выделяйте цену на HTTP(S)-странице для пересчёта в основную валюту, даже когда окно расширения закрыто.
+- Выделяйте цену или сумму в нескольких валютах на HTTP(S)-странице для пересчёта в основную валюту, даже когда окно расширения закрыто.
 - Выбирайте светлую или тёмную тему, русский или английский язык.
 - Управляйте строками с клавиатуры; Alt+P показывает полную сохранённую точность.
 - Храните суммы и настройки локально, без регистрации и аналитики.
@@ -52,7 +54,7 @@ Requires Firefox Desktop 140+ or Chrome 120+, depending on the package. Provider
 - Privacy: https://github.com/noumenonnn/numera-widget/blob/main/PRIVACY.md
 - Icon: `public/icons/numera-128.png`.
 - Screenshots: `assets/screenshots/Slide 1.png`, `Slide 2.png`, and `Slide 3.png` (1920×1080). Displayed rates and version labels illustrate the interface, not current market data or the submitted package version.
-- Firefox listing: https://addons.mozilla.org/ru/firefox/addon/numera-widget/ (submit 1.0.9 as an update).
-- Chrome Web Store: pending; update the README button link once published.
+- Firefox listing: https://addons.mozilla.org/ru/firefox/addon/numera-widget/ (submit 1.0.10 as an update).
+- Chrome Web Store: https://chromewebstore.google.com/detail/ehkmhgolblimbclnffaapjabpgageibj
 - License: MIT for original code and documentation only. The Numera name, logo, extension icons, and brand artwork are excluded and require prior written permission for reuse; retain third-party notices.
-- Release notes: `docs/releases/1.0.9.md`.
+- Release notes: `docs/releases/1.0.10.md`.

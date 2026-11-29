@@ -1,5 +1,11 @@
 # Verification
 
+## Release 1.0.10 results — 29 November 2026
+
+- On Windows with Node 24.15.0 and npm 11.6.1, the project suite passed all 407 tests in 26 files. ESLint, TypeScript and both production builds passed. Mozilla lint reported 0 errors and 3 classified warnings. The dependency audit reported 0 vulnerabilities.
+- Firefox 161.0 passed the popup and recovery suites. Coverage includes dragging rows into and out of first place, live arithmetic, Enter and blur confirmation, and the real toolbar popup.
+- Firefox 161.0 and Chromium 153.0.8010.12 passed the selection suite, including mixed-currency sums, incomplete selections and changes to the main currency on an existing page. Chromium also passed the worker recovery and refresh scenarios.
+
 ## Release 1.0.9 results — 16 November 2026
 
 - Node 24.15.0 / npm 11.6.1 on Windows: portable verification passes with 392 tests in 26 files, ESLint, TypeScript, both production builds, and Mozilla lint with 0 errors and 3 classified warnings.
@@ -23,7 +29,7 @@ The Firefox E2E fixture now targets the unified converter, waits for reorder dis
 - Figma references: file `8KOO8i6YLwn110K5TLb46G`, dark node `72:6451`, light node `72:6458`. Browser screenshots were visually compared with the supplied designs; computed 34px height, 14px/600 typography, 6px gaps, 10px corners, theme fills and orange text were checked.
 - New content scripts load on HTTP(S) navigation; reload existing pages after updating. Browser-protected pages and private windows are excluded. Rate fixtures do not establish live provider availability.
 
-Current release: 1.0.9. Dated sections below retain historical verification evidence for earlier trees; current release results are recorded separately. Historical test output and local browser profiles are excluded from Git and source/runtime archives.
+Historical test output and local browser profiles are excluded from Git and source/runtime archives.
 
 ## Automated checks
 

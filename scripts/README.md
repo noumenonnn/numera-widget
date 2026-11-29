@@ -9,7 +9,7 @@ Use Node.js 24.15.0 and npm 11.6.1, then run `npm ci`.
 - `npm run verify`: metadata, ESLint/hooks, TypeScript, unit tests, build, extension lint.
 - `npm run package`: rebuild and create the unsigned runtime ZIP in `artifacts/`.
 - `npm run build:chrome`: build the Chrome MV3 module worker and popup in `dist-chrome/`. The default Firefox build remains in `dist/`.
-- `npm run package:chrome`: build and create `artifacts/numera-1.0.9-chrome.zip` and its `.sha256` file. This does not publish to the Chrome Web Store.
+- `npm run package:chrome`: build and create `artifacts/numera-1.0.10-chrome.zip` and its `.sha256` file. This does not publish to the Chrome Web Store.
 - `npm run package:source`: create a reviewer source ZIP using an explicit file allowlist, then write checksums for all three ZIPs. Run after packaging both browsers.
 - `npm run audit:dependencies`: registry audit of the full dependency tree. Also review local patches in `vendor/README.md`.
 - `npm run test:e2e`: rebuild/package, run Firefox fixture and UI checks, and capture the real toolbar popup. Output: ignored `reports/e2e/`.

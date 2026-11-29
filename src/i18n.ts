@@ -29,7 +29,7 @@ export const tr = {
     undo: "Отменить",
     undoUnavailable: "Отмена недоступна: данные уже изменились",
     min: "Для сравнения нужны две валюты",
-    pinned: "Основная валюта закреплена",
+    pinned: "Основную валюту нельзя удалить",
     unavailable: "Курс недоступен",
     loading: "Загрузка курсов…",
     offline: "Не удалось обновить курсы",
@@ -39,6 +39,7 @@ export const tr = {
     lastChecked: "Последняя проверка",
     updated: "Данные обновлены",
     rowControls: "Alt и стрелки вверх или вниз: переставить. Delete: удалить.",
+    mainRowControls: "Основная валюта. Alt и стрелка вниз: переставить.",
     hint: "Один разделитель — десятичный. Для групп используйте пробелы. Alt+P показывает полную точность.",
     invalid: "Проверьте ввод",
     errors: {
@@ -89,7 +90,7 @@ export const tr = {
     undo: "Undo",
     undoUnavailable: "Cannot undo: the data has changed",
     min: "Two currencies are needed for comparison",
-    pinned: "The main currency is pinned",
+    pinned: "The main currency cannot be removed",
     unavailable: "Rate unavailable",
     loading: "Loading rates…",
     offline: "Could not refresh rates",
@@ -99,6 +100,7 @@ export const tr = {
     lastChecked: "Last checked",
     updated: "Data updated",
     rowControls: "Alt and up or down arrow to move. Delete to remove.",
+    mainRowControls: "Main currency. Alt and down arrow to move.",
     hint: "One separator is decimal. Use spaces for grouping. Alt+P shows full precision.",
     invalid: "Check your input",
     errors: {

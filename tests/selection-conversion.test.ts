@@ -43,6 +43,25 @@ const rates: Rates = {
   crypto: {},
   fxAt: Date.now(),
 };
+it("adds and subtracts prices after converting each at full precision", async () => {
+  const quote = createSelectionConverter({
+    state: async () => initial("en"),
+    load: async () => rates,
+    refresh: async () => ({
+      ...rates,
+      fx: { ...rates.fx, CNY: { rate: "7", date: rates.fx.USD.date } },
+    }),
+  });
+  expect(await quote("52.50USD+0.92CNY")).toMatchObject({
+    source: "52.5 USD + 0.92 CNY",
+    target: "4299.15 RUB",
+  });
+  expect(await quote("USD 1e-2 + 0.01 USD - 0.01 USD")).toMatchObject({
+    target: "0.82 RUB",
+  });
+  expect(await quote("52.50USD+0.92EUR")).toBeNull();
+  expect(await quote("52.50USD+")).toBeNull();
+});
 it("preserves meaningful crypto precision when the main currency is BTC", async () => {
   const state = initial("en");
   state.converter.rows[0].code = "BTC";

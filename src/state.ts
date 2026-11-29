@@ -285,9 +285,9 @@ export function reduceState(s: State, a: Action, rates: Rates): State {
     case "move": {
       const i = old.rows.findIndex((r) => r.rowId === a.rowId);
       if (
-        i < 1 ||
+        i < 0 ||
         i === a.targetIndex ||
-        a.targetIndex < 1 ||
+        a.targetIndex < 0 ||
         a.targetIndex >= old.rows.length
       )
         break;

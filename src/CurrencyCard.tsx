@@ -128,14 +128,13 @@ export function CurrencyCard({
         style={{
           transform: `translate3d(${offsetX || 0}px, ${drag?.id === row.rowId ? drag.offset : displacement * (gesture.current?.step || 90)}px, 0)`,
           transition: gesture.current?.id === row.rowId ? "none" : undefined,
-          cursor:
-            i === 0 ? "default" : drag?.id === row.rowId ? "grabbing" : "grab",
+          cursor: drag?.id === row.rowId ? "grabbing" : "grab",
         }}
         onDragStart={(e) => e.preventDefault()}
-        role={i > 0 ? "group" : undefined}
-        tabIndex={i > 0 ? 0 : undefined}
-        aria-label={i > 0 ? `${c.code}: ${c.name[locale]}` : undefined}
-        aria-describedby={i > 0 ? "row-controls" : undefined}
+        role="group"
+        tabIndex={0}
+        aria-label={`${c.code}: ${c.name[locale]}`}
+        aria-describedby={i === 0 ? "main-row-controls" : "row-controls"}
         onKeyDown={(e) => {
           if (e.target !== e.currentTarget) return;
           if (e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
@@ -191,7 +190,7 @@ export function CurrencyCard({
             setSwipe({
               [row.rowId]: Math.max(-g.width, Math.min(0, g.dx)),
             });
-          } else if (g.axis === "y" && g.index > 0 && g.armed) {
+          } else if (g.axis === "y" && g.armed) {
             const outcome = gestureOutcome({
               ...g,
               count: rows.length,

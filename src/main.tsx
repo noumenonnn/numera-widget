@@ -13,13 +13,13 @@ import { AnimatePresence, MotionConfig } from "motion/react";
 import "@fontsource-variable/geist";
 import "./style.css";
 import { catalog, byCode, rateTable, type Currency } from "./catalog";
+import { parseCalculatorInput } from "./calculator-input";
 import {
   convert,
   convertMany,
   prepareCalculationRates,
   emptyRates,
   format,
-  parseInput,
   rateStatus,
   type Rates,
   type Parsed,
@@ -454,7 +454,7 @@ function App() {
     });
   };
   const apply = (row: Row, text: string, confirmedInput = false) => {
-    const result = parseInput(text, byCode(row.code), confirmedInput);
+    const result = parseCalculatorInput(text, byCode(row.code), confirmedInput);
     setProblems((x) => ({ ...x, [row.rowId]: result }));
     if (result.status !== "valid") {
       if (
@@ -466,6 +466,11 @@ function App() {
       return;
     }
     const c = result.currency || byCode(row.code);
+    if (confirmedInput && result.expression)
+      setDraft((previous) => ({
+        ...previous,
+        [row.rowId]: state.locale === "ru" ? result.amount.replace(".", ",") : result.amount,
+      }));
 
     const current = stateRef.current?.converter;
     const target = current?.rows.find((r) => r.rowId === row.rowId);
@@ -801,6 +806,9 @@ function App() {
                   </p>
                   <p id="row-controls" className="sr-only">
                     {t.rowControls}
+                  </p>
+                  <p id="main-row-controls" className="sr-only">
+                    {t.mainRowControls}
                   </p>
                   <button
                     className="add"

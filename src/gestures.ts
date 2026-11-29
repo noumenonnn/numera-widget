@@ -11,15 +11,16 @@ export type Outcome =
   | { type: "reset" | "reveal" | "delete" }
   | { type: "move"; targetIndex: number };
 export function gestureOutcome(g: Gesture): Outcome {
-  if (g.index < 1) return { type: "reset" };
+  if (g.index < 0 || g.index >= g.count) return { type: "reset" };
   if (g.axis === "x") {
+    if (g.index === 0) return { type: "reset" };
     if (-g.dx >= g.width * 0.7) return { type: "delete" };
     if (-g.dx >= g.width * 0.25) return { type: "reveal" };
     return { type: "reset" };
   }
   if (g.axis === "y") {
     const targetIndex = Math.max(
-      1,
+      0,
       Math.min(
         g.count - 1,
         g.index + Math.round(g.dy / (g.step && g.step > 0 ? g.step : 90)),
@@ -36,8 +37,8 @@ export function previewOrder<T extends { rowId: string }>(
 ): T[] {
   const i = rows.findIndex((r) => r.rowId === rowId);
   if (
-    i < 1 ||
-    targetIndex < 1 ||
+    i < 0 ||
+    targetIndex < 0 ||
     targetIndex >= rows.length ||
     i === targetIndex
   )

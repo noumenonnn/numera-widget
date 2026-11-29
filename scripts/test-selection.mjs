@@ -35,6 +35,7 @@ div{font-size:99px!important;line-height:99px!important;background:red!important
 </style></head><body><p id="price">30 USD</p><p id="rub">81.684 RUB</p><p id="plain">12345</p>
 <p id="symbol">$30</p><p id="name">30 долларов</p><p id="euro">30 EUR</p>
 <p id="sale">Sale -32% $31.44</p>
+<p id="sum">52.50USD+0.92CNY</p><p id="incomplete-sum">52.50USD+</p>
 <p id="edit" contenteditable="true">30 USD</p><input id="input" value="30 USD">
 <p id="edge" style="position:fixed;right:0;bottom:0">30 USD</p><iframe src="/frame"></iframe></body></html>`;
 const server = createServer((req, res) => {
@@ -80,7 +81,7 @@ const results = { target, scenarios: [], output };
 const stateFixture = `(() => {
   const tab=codes=>({rows:codes.map(code=>({rowId:'r-'+code,code})),anchor:{code:codes[0],amount:'1'},expanded:false});
   return {state:{locale:'en',theme:'dark',tab:'fiat',fiat:tab(['RUB','USD']),crypto:tab(['BTC','USDT']),converter:tab(['RUB','USD'])},stateRevision:0,
-    rates:{fx:{USD:{rate:'1',date:''},RUB:{rate:'81.684',date:new Date().toISOString().slice(0,10),fetchedAt:Date.now()}},crypto:{USDT:'1'},fxAt:Date.now()},policies:{Frankfurter:{failures:1,nextAllowedAt:Date.now()+3600000,lastError:'offline'}}};
+    rates:{fx:{USD:{rate:'1',date:''},RUB:{rate:'81.684',date:new Date().toISOString().slice(0,10),fetchedAt:Date.now()},CNY:{rate:'7',date:new Date().toISOString().slice(0,10),fetchedAt:Date.now()}},crypto:{USDT:'1'},fxAt:Date.now()},policies:{Frankfurter:{failures:1,nextAllowedAt:Date.now()+3600000,lastError:'offline'}}};
 })()`;
 const select = (id) =>
   `(() => {document.activeElement?.blur();const s=getSelection(),r=document.createRange();r.selectNodeContents(document.getElementById(${JSON.stringify(id)}));s.removeAllRanges();s.addRange(r);})()`;
@@ -426,7 +427,16 @@ try {
     await until(() => evaluate(page, visible), id);
     assert.equal((await evaluate(page, details)).text, "30 USD2450.52 RUB");
   }
-  for (const id of ["plain", "edit", "euro"]) {
+  await evaluate(page, select("sum"));
+  await until(
+    () =>
+      evaluate(page, `${details}?.text === "52.5 USD + 0.92 CNY4299.15 RUB"`),
+    "mixed currency sum",
+  );
+  results.scenarios.push(
+    "Mixed currency sums convert each term before rounding the total",
+  );
+  for (const id of ["plain", "edit", "euro", "incomplete-sum"]) {
     await evaluate(page, select(id));
     await pause(500);
     assert.equal(await evaluate(page, visible), false, id);
@@ -439,10 +449,10 @@ try {
     "Symbols and names work; plain numbers, editable fields, missing quotes and cancelled selections stay hidden",
   );
   await action({
-    type: "replace",
+    type: "move",
     kind: "converter",
-    rowId: "r-RUB",
-    code: "USD",
+    rowId: "r-USD",
+    targetIndex: 0,
   });
   await evaluate(page, select("rub"));
   await until(() => evaluate(page, visible), "changed main currency");

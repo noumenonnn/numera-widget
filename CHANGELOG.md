@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.10 — 2026-11-29
+
+- Convert selected sums in multiple currencies into the first currency in the list.
+- Reorder any currency, including the first row.
+- Calculate arithmetic expressions and percentages in amount fields.
+- Link the published Chrome Web Store listing from GitHub.
+
 ## 1.0.9 — 2026-11-16
 
 - Add a Chrome 120+ Manifest V3 build and a separate store submission archive.
